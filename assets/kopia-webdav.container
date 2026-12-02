@@ -1,0 +1,26 @@
+[Unit]
+Description=Kopia WebDAV repository (dufs)
+After=network-online.target services-network.service
+Requires=services-network.service
+
+[Container]
+Image=docker.io/sigoden/dufs:latest
+ContainerName=kopia-webdav
+Network=services.network
+User=1000
+UserNS=keep-id
+Environment=DUFS_ALLOW_UPLOAD=true
+Environment=DUFS_ALLOW_DELETE=true
+Secret=webdav_auth,type=env,target=DUFS_AUTH
+Volume=/var/mnt/data/kopia:/data:Z
+PublishPort=10.0.0.1:8080:5000
+PublishPort=192.168.1.100:8080:5000
+Exec=/data
+
+[Service]
+Restart=always
+RestartSec=10s
+ExecStartPre=/usr/bin/mountpoint -q /var/mnt/data
+
+[Install]
+WantedBy=default.target
