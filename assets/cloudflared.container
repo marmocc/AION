@@ -1,0 +1,16 @@
+[Unit]
+Description=Cloudflare Tunnel
+After=network-online.target
+
+[Container]
+Image=docker.io/cloudflare/cloudflared:latest
+ContainerName=cloudflared
+EnvironmentFile=/etc/aion/aion.env
+Exec=tunnel --no-autoupdate --metrics=127.0.0.1:2000 run
+
+[Service]
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=default.target

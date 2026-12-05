@@ -14,6 +14,7 @@ storage:
       format: btrfs
       mount_options:
         - compress=zstd
+        - degraded
         - nofail
       wipe_filesystem: false
       with_mount_unit: true
@@ -22,7 +23,18 @@ storage:
     - path: /etc/localtime
       target: ../usr/share/zoneinfo/Europe/Rome
       overwrite: true
+  directories:
+    # Prepare directory for scripts
+    - path: /etc/aion
+      mode: 0750
+      group:
+        name: core
   files:
+    # Prepare email notification script
+    - path: /etc/aion/notify-unit.sh
+      mode: 0700
+      contents:
+        local: assets/notify-unit.sh
     # Set the hostname
     - path: /etc/hostname
       mode: 0644
