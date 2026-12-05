@@ -30,7 +30,12 @@ storage:
       group:
         name: core
   files:
-    # Prepare email notification script
+    # Email notification script
+    - path: /etc/aion/notify.sh
+      mode: 0700
+      contents:
+        local: assets/notify.sh
+    # Systemd unit output to email
     - path: /etc/aion/notify-unit.sh
       mode: 0700
       contents:
