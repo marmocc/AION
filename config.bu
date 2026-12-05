@@ -29,32 +29,6 @@ storage:
       overwrite: true
       contents:
         inline: AION
-    # Enable linger for default core admin
-    - path: /var/lib/systemd/linger/core
-      mode: 0644
-    # Configure rootless Quadlets for core user
-    - path: /etc/containers/systemd/users/1000/services.network
-      mode: 0644
-      contents:
-        local: assets/services.network
-    - path: /etc/containers/systemd/users/1000/cloudflared.container
-      mode: 0644
-      contents:
-        local: assets/cloudflared.container
-    - path: /etc/containers/systemd/users/1000/kopia-webdav.container
-      mode: 0644
-      contents:
-        local: assets/kopia-webdav.container
-    # Restrict SSH to the private interfaces and disable SFTP
-    - path: /etc/ssh/sshd_config.d/10-aion-ssh.conf
-      mode: 0644
-      contents:
-        local: assets/10-aion-ssh.conf
-    # Create the Kopia repository directory on the external disk at boot
-    - path: /etc/tmpfiles.d/kopia.conf
-      mode: 0644
-      contents:
-        local: assets/kopia-tmpfiles.conf
 systemd:
   units:
     # Configure BTRFS automatic scrub
