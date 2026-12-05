@@ -1,8 +1,8 @@
 [Unit]
-Description=Monthly BTRFS scrub
+Description=Weekly BTRFS scrub
 
 [Timer]
-OnCalendar=monthly
+OnCalendar=weekly
 AccuracySec=1h
 Persistent=true
 
