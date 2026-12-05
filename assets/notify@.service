@@ -5,5 +5,5 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-EnvironmentFile=/etc/aion/notify.env
+EnvironmentFile=/etc/aion/aion.env
 ExecStart=/etc/aion/notify-unit.sh %i
