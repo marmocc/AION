@@ -25,9 +25,7 @@ storage:
   directories:
     # Prepare directory for scripts
     - path: /etc/aion
-      mode: 0750
-      group:
-        name: core
+      mode: 0700
   files:
     # Email notification script
     - path: /etc/aion/notify.sh
