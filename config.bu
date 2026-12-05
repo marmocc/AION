@@ -6,6 +6,11 @@ passwd:
     - name: core
       ssh_authorized_keys:
         - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHgdSqPX/ytQO+aMCPlUMciHLeVHqWxASkMeYO0nBsfe"
+    # Set SSH key for kopia user
+    - name: kopia
+      shell: /sbin/nologin
+      ssh_authorized_keys:
+        - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHD0DZnN4T/miNX7/gxca3evGapB8SZfTr3rcmzU95RP"
 storage:
   # Mount BTRFS external HDD
   filesystems:
@@ -53,6 +58,11 @@ storage:
       mode: 0644
       contents:
         local: assets/cloudflared.container
+    # Configure SSH to jail kopia user
+    - path: /etc/ssh/sshd_config.d/10-aion-ssh.conf
+      mode: 0644
+      contents:
+        local: assets/10-aion-ssh.conf
 systemd:
   units:
     # Configure notification service
